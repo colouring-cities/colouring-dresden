@@ -5,8 +5,7 @@ import React, { useState} from 'react';
 import SurveyModal from '../components/survey-modal';
 
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../auth-context';
 import ErrorBox from '../components/error-box';
@@ -7,10 +7,11 @@ import { SpinnerIcon } from '../components/icons';
 import InfoBox from '../components/info-box';
 import SupporterLogos from '../components/supporter-logos';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 export const Login: React.FC = () => {
+    // forwarded so that redirect after login/signup (see AuthRoute) still works after switching between these pages
+    const location = useLocation();
     const {isLoading, login } = useAuth();
 
     const [username, setUsername] = useState('');
@@ -37,7 +38,7 @@ export const Login: React.FC = () => {
                         href="https://github.com/colouring-cities/colouring-dresden/issues">
                     hier</a> berichten.
                 </InfoBox>
-                <ErrorBox msg={error} />
+                {error && <ErrorBox msg={error} />}
                 <form onSubmit={onSubmit}>
                     <label htmlFor="username">Benutzername*</label>
                     <input name="username" id="username"
@@ -73,7 +74,7 @@ export const Login: React.FC = () => {
                     Möchten Sie stattdessen einen neuen Benutzeraccount anlegen?
 
                     <div className="buttons-container with-space">
-                        <Link to="sign-up.html" className="btn btn-outline-dark">Registrieren</Link>
+                        <Link to={{ pathname: "/sign-up.html", state: location.state }} className="btn btn-outline-dark">Registrieren</Link>
                     </div>
                 </form>
             </section>

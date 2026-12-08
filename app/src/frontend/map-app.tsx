@@ -21,6 +21,9 @@ import { Category } from './config/categories-config';
 import { BuildingMapTileset } from './config/tileserver-config';
 import { defaultMapCategory, categoryMapsConfig } from './config/category-maps-config';
 import { useMultiEditData } from './hooks/use-multi-edit-data';
+import { useUrlLocationQuery } from './hooks/use-url-location-query';
+import { useQuery } from './hooks/use-query';
+import { AgeCrowdsourcedTutorial } from './tutorials/age-crowdsourced-tutorial';
 import { useAuth } from './auth-context';
 import { sendBuildingUpdate } from './api-data/building-update';
 
@@ -47,12 +50,12 @@ interface MapAppProps {
 }
 
 /** Returns first argument, unless it's equal to the second argument - then returns undefined */
-function unless<V extends string, U extends V>(value: V, unlessValue: U): Exclude<V, U> {
+function unless<V extends string, U extends V>(value: V | undefined, unlessValue: U): Exclude<V, U> | undefined {
     return value === unlessValue ? undefined : value as Exclude<V, U>;
 }
 
 /** Returns the new value, unless it is equal to the current value - then returns undefined */
-function setOrToggle<T>(currentValue: T, newValue: T): T {
+function setOrToggle<T>(currentValue: T | undefined, newValue: T | undefined): T | undefined {
     if(newValue == undefined || newValue === currentValue){
         return undefined;
     } else {
@@ -80,6 +83,12 @@ export const MapApp: React.FC<MapAppProps> = props => {
     
     const [selectedBuildingId, setSelectedBuildingId] = useUrlBuildingParam('view', displayCategory);
     
+    const [requestedViewport, locationError, dismissLocationError, isLookingUpBuilding] = useUrlLocationQuery(setSelectedBuildingId);
+
+    // read once on load - query string is dropped when the building gets selected
+    const query = useQuery();
+    const [showAgeTutorial, setShowAgeTutorial] = useState(() => query.show_tutorial === 'age_crowdsourced');
+
     const [building, updateBuilding, reloadBuilding] = useBuildingData(selectedBuildingId, props.building, user != undefined);
     const [userVerified, updateUserVerified, reloadUserVerified] = useUserVerifiedData(selectedBuildingId, props.user_verified);
     
@@ -102,7 +111,7 @@ export const MapApp: React.FC<MapAppProps> = props => {
     const colourBuilding = useCallback(async (building: Building) => {
         const buildingId = building?.building_id;
 
-        if(buildingId != undefined && multiEditError == undefined) {
+        if(buildingId != undefined && multiEditData != undefined && multiEditError == undefined) {
             try {
                 const updatedBuilding = await sendBuildingUpdate(buildingId, multiEditData);
                 updateRevisionId(updatedBuilding.revision_id);
@@ -155,7 +164,7 @@ export const MapApp: React.FC<MapAppProps> = props => {
                             </Route>
                             <Route exact path="/:mode/:cat/:building?">
                                 <BuildingView
-                                    mode={viewEditMode}
+                                    mode={viewEditMode ?? 'view'}
                                     cat={displayCategory}
                                     building={building}
                                     user_verified={userVerified ?? {}}
@@ -180,7 +189,19 @@ export const MapApp: React.FC<MapAppProps> = props => {
                 mapColourScale={mapColourScale}
                 onMapColourScale={setMapColourScale}
                 categoryMapDefinitions={categoryMapDefinitions}
+                requestedViewport={requestedViewport}
+                locationError={locationError}
+                onDismissLocationError={dismissLocationError}
             />
+            {
+                showAgeTutorial &&
+                    <AgeCrowdsourcedTutorial
+                        buildingId={selectedBuildingId}
+                        isLookingUpBuilding={isLookingUpBuilding}
+                        isLoggedIn={user != undefined}
+                        onClose={() => setShowAgeTutorial(false)}
+                    />
+            }
         </>
     );
 };

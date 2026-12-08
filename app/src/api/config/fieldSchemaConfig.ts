@@ -2,7 +2,7 @@ import { JSONSchemaType } from 'ajv';
 import { SomeJSONSchema } from 'ajv/dist/types/json-schema';
 import { allAttributesConfig } from './dataFields';
 
-export const fieldSchemaConfig: { [key in keyof typeof allAttributesConfig]?: SomeJSONSchema} = { /*eslint-disable @typescript-eslint/camelcase */
+export const fieldSchemaConfig: { [key in keyof typeof allAttributesConfig]?: SomeJSONSchema} = { /*eslint-disable camelcase */
     
     demolished_buildings:  {
         type: 'array',
@@ -85,10 +85,10 @@ export const fieldSchemaConfig: { [key in keyof typeof allAttributesConfig]?: So
         },
         additionalProperties: false
     } as JSONSchemaType<{
-        external_design: boolean,
-        internal_design: boolean,
-        adaptable: boolean,
-        other: boolean
+        external_design?: boolean,
+        internal_design?: boolean,
+        adaptable?: boolean,
+        other?: boolean
     }>
 
 } as const;

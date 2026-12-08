@@ -19,8 +19,12 @@ const server = express();
 // disable header
 server.disable('x-powered-by');
 
-// serve static files
-server.use(express.static(process.env.RAZZLE_PUBLIC_DIR));
+// serve static files (paths relative to the app directory, the working directory of the server)
+server.use(express.static('public'));
+if (import.meta.env.PROD) {
+    // browser bundle built by 'vite build'; in development the Vite dev server serves it
+    server.use('/assets', express.static('build/client/assets'));
+}
 
 // handle user sessions
 const pgSession = pgConnect(session);
