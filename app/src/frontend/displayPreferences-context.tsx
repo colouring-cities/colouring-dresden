@@ -70,81 +70,11 @@ interface DisplayPreferencesContextState {
     showLayerSelectionSwitchOnClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const stub = (): never => {
-    throw new Error('DisplayPreferencesProvider not set up');
-};
-
-export const DisplayPreferencesContext = createContext<DisplayPreferencesContextState>({
-    showOverlayList: stub,
-    resetLayersAndHideTheirList: stub,
-
-    vista: undefined,
-    vistaSwitch: stub,
-    vistaSwitchOnClick: undefined,
-
-    flood: undefined,
-    floodSwitch: stub,
-    floodSwitchOnClick: undefined,
-
-    creative: undefined,
-    creativeSwitch: stub,
-    creativeSwitchOnClick: undefined,
-
-    housing: undefined,
-    housingSwitch: stub,
-    housingSwitchOnClick: undefined,
-
-    conservation: undefined,
-    conservationSwitch: stub,
-    conservationSwitchOnClick: undefined,
-
-    worldHeritageSites: undefined,
-    worldHeritageSitesSwitch: stub,
-    worldHeritageSitesSwitchOnClick: undefined,
-
-    parcel: undefined,
-    parcelSwitch: stub,
-    parcelSwitchOnClick: undefined,
-
-    borough: undefined,
-    boroughSwitch: stub,
-    boroughSwitchOnClick: undefined,
-
-    historicData: undefined,
-    historicDataSwitch: stub,
-    historicDataSwitchOnClick: undefined,
-
-    historic_1880_Data: undefined,
-    historic_1880_DataSwitch: stub,
-    historic_1880_DataSwitchOnClick: undefined,
-
-    historic_1911_Data: undefined,
-    historic_1911_DataSwitch: stub,
-    historic_1911_DataSwitchOnClick: undefined,
-
-    historic_1945_Data: undefined,
-    historic_1945_DataSwitch: stub,
-    historic_1945_DataSwitchOnClick: undefined,
-    historicMap: undefined,
-    historicMapSwitch: stub,
-    historicMapSwitchOnClick: undefined,
-
-    editableBuildings: undefined,
-    editableBuildingsSwitch: stub,
-    editableBuildingsSwitchOnClick: undefined,
-
-    darkLightTheme: undefined,
-    darkLightThemeSwitch: stub,
-    darkLightThemeSwitchOnClick: undefined,
-
-    showLayerSelection: undefined,
-    showLayerSelectionSwitch: stub,
-    showLayerSelectionSwitchOnClick: undefined,
-});
+export const DisplayPreferencesContext = createContext<DisplayPreferencesContextState | undefined>(undefined);
 
 const noop = () => {};
 
-export const DisplayPreferencesProvider: React.FC<{}> = ({children}) => {
+export const DisplayPreferencesProvider: React.FC<{ children?: React.ReactNode }> = ({children}) => {
     const defaultVista = 'disabled'
     const defaultFlood = 'disabled'
     const defaultCreative = 'disabled'
@@ -570,5 +500,9 @@ export const DisplayPreferencesProvider: React.FC<{}> = ({children}) => {
 };
 
 export const useDisplayPreferences = (): DisplayPreferencesContextState => {
-    return useContext(DisplayPreferencesContext);
+    const context = useContext(DisplayPreferencesContext);
+    if (context === undefined) {
+        throw new Error('DisplayPreferencesProvider not set up');
+    }
+    return context;
 };

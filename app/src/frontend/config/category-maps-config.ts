@@ -24,7 +24,7 @@ export interface CategoryMapDefinition {
 export const defaultMapCategory = Category.AgeHistory;
 
 export const ageLegend = [
-    { color: '#fff9b8', text: '>2020' },
+    { color: '#fff9b8', text: '>2019' },
     { color: '#fae269', text: '2000-2019' },
     { color: '#fbaf27', text: '1980-1999' },
     { color: '#e6711d', text: '1960-1979' },
@@ -57,7 +57,7 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
                 title: 'Baujahr (Bürgerwissen)',
                 disclaimer: 'Diese Karte zeigt die von Bürgerinnen und Bürgern eingetragenen Baujahresangaben.',
                 elements: [
-                    { color: '#fff9b8', text: '>2020' },
+                    { color: '#fff9b8', text: '>2019' },
                     { color: '#fae269', text: '2000-2019' },
                     { color: '#fbaf27', text: '1980-1999' },
                     { color: '#e6711d', text: '1960-1979' },
@@ -127,7 +127,7 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Baujahr der Fassade',
                 elements: [
-                    { color: '#fff9b8', text: '>2020' },
+                    { color: '#fff9b8', text: '>2019' },
                     { color: '#fae269', text: '2000-2019' },
                     { color: '#fbaf27', text: '1980-1999' },
                     { color: '#e6711d', text: '1960-1979' },
@@ -206,7 +206,7 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
             legend: {
                 title: 'Jahr der letzten Sanierung',
                 elements: [
-                    { color: '#fff9b8', text: '>2020' },
+                    { color: '#fff9b8', text: '>2019' },
                     { color: '#fae269', text: '2000-2019' },
                     { color: '#fbaf27', text: '1980-1999' },
                     { color: '#e6711d', text: '1960-1979' },
@@ -669,20 +669,6 @@ export const categoryMapsConfig: {[key in Category]: CategoryMapDefinition[]} = 
         },
     ],
     [Category.UrbanInfrastructure]: [
-        {
-            mapStyle: 'context_walkability_index',
-            legend: {
-                title: 'Walkability Index',
-                elements: []
-            },
-        },
-        {
-            mapStyle: 'context_street_width',
-            legend: {
-                title: 'Street width',
-                elements: []
-            },
-        },
     ],
     [Category.WaterGreenInfrastructure]: [
         {

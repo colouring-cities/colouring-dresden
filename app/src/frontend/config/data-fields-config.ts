@@ -1,6 +1,5 @@
 import { Category } from './categories-config';
-import { CCConfig } from '../../cc-config';
-let ccconfig: CCConfig = require('../../cc-config.json')
+import { ccConfig as ccconfig } from '../../cc-config-values';
 
 /*
  * Common list of Source Types, used in multiple menus
@@ -304,7 +303,7 @@ export const buildingUserFields = {
 };
 
 
-export const dataFields = { /* eslint-disable @typescript-eslint/camelcase */
+export const dataFields = { /* eslint-disable camelcase */
     location_name: {
         category: Category.Location,
         title: "Name des Gebäudes (Link zu weiteren Informationen)",

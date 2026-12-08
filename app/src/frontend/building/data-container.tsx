@@ -26,8 +26,7 @@ import { InfoIconSimple } from '../components/icons';
 
 import SurveyModal from '../components/survey-modal';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 
 

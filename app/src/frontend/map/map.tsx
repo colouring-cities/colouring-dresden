@@ -68,6 +68,7 @@ interface ColouringMapProps {
     requestedViewport?: RequestedViewport;
     locationError?: string;
     onDismissLocationError?: () => void;
+    children?: React.ReactNode;
 }
 
 export const ColouringMap : FC<ColouringMapProps> = ({
