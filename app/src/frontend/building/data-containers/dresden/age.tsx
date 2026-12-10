@@ -209,19 +209,38 @@ const AgeView: React.FunctionComponent<CategoryViewProps> = (props) => {
      */
     const exactYear = (isPresent(props.building.date_lower) && props.building.date_lower === props.building.date_upper) ? props.building.date_lower : null;
 
-    const exactYearSlugs = ['date_lower', 'date_upper'];
+    /**
+     * Construction year (exact or range) has a single verification button acting on both ends of the range.
+     * Only ends with stored value are verified, as verifying empty field is not possible.
+     */
+    const constructionYearVerifiableSlugs: string[] = [];
+    for (const rangeSlug of ['date_lower', 'date_upper']) {
+        if (isPresent(props.building[rangeSlug])) {
+            constructionYearVerifiableSlugs.push(rangeSlug);
+        }
+    }
 
-    const exactYearUserVerified = props.user_verified.hasOwnProperty("date_lower") && props.user_verified.hasOwnProperty("date_upper");
+    let constructionYearUserVerified = constructionYearVerifiableSlugs.length > 0;
+    let constructionYearVerifiedCount: number | undefined = undefined;
+    for (const rangeSlug of constructionYearVerifiableSlugs) {
+        if (!props.user_verified.hasOwnProperty(rangeSlug)) {
+            constructionYearUserVerified = false;
+        }
+        const count = props.building.verified[rangeSlug] ?? 0;
+        if (constructionYearVerifiedCount === undefined || count < constructionYearVerifiedCount) {
+            constructionYearVerifiedCount = count;
+        }
+    }
 
     /**
-     * Verifying exact year verifies both ends of the range, in a single request.
+     * Verifying construction year verifies both ends of the range, in a single request.
      * Ends already in requested state are skipped, as verifying again is rejected by server.
      */
-    const handleExactYearVerify = (slug: string, verify: boolean, x: number, y: number) => {
+    const handleConstructionYearVerify = (slug: string, verify: boolean, x: number, y: number) => {
         const slugsToChange: string[] = [];
-        for (const exactYearSlug of exactYearSlugs) {
-            if (props.user_verified.hasOwnProperty(exactYearSlug) !== verify) {
-                slugsToChange.push(exactYearSlug);
+        for (const rangeSlug of constructionYearVerifiableSlugs) {
+            if (props.user_verified.hasOwnProperty(rangeSlug) !== verify) {
+                slugsToChange.push(rangeSlug);
             }
         }
         if (slugsToChange.length > 0) {
@@ -317,14 +336,6 @@ const AgeView: React.FunctionComponent<CategoryViewProps> = (props) => {
                             placeholder="z. B. 1895"
                             tooltip="Das Jahr, in dem das Gebäude fertiggestellt worden ist (Fertigstellung)."
                             />
-                        <Verification
-                            slug="date_exact"
-                            allow_verify={props.user !== undefined && exactYear !== null && !props.edited}
-                            onVerify={handleExactYearVerify}
-                            user_verified={exactYearUserVerified}
-                            user_verified_as={props.user_verified.date_lower}
-                            verified_count={Math.min(props.building.verified.date_lower ?? 0, props.building.verified.date_upper ?? 0)}
-                            />
                     </Fragment>
                     :
                     <Fragment>
@@ -342,14 +353,6 @@ const AgeView: React.FunctionComponent<CategoryViewProps> = (props) => {
                                     max={currentYear}
                                     tooltip={dataFields.date_lower.tooltip}
                                     />
-                                <Verification
-                                    slug="date_lower"
-                                    allow_verify={props.user !== undefined && props.building.date_lower !== null && !props.edited}
-                                    onVerify={props.onVerify}
-                                    user_verified={props.user_verified.hasOwnProperty("date_lower")}
-                                    user_verified_as={props.user_verified.date_lower}
-                                    verified_count={props.building.verified.date_lower}
-                                    />
                             </div>
                             <div className="construction-year-range-column">
                                 <NumericDataEntry
@@ -364,18 +367,18 @@ const AgeView: React.FunctionComponent<CategoryViewProps> = (props) => {
                                     max={currentYear}
                                     tooltip={dataFields.date_upper.tooltip}
                                     />
-                                <Verification
-                                    slug="date_upper"
-                                    allow_verify={props.user !== undefined && props.building.date_upper !== null && !props.edited}
-                                    onVerify={props.onVerify}
-                                    user_verified={props.user_verified.hasOwnProperty("date_upper")}
-                                    user_verified_as={props.user_verified.date_upper}
-                                    verified_count={props.building.verified.date_upper}
-                                    />
                             </div>
                         </div>
                     </Fragment>
                 }
+                <Verification
+                    slug="construction_year"
+                    allow_verify={props.user !== undefined && constructionYearVerifiableSlugs.length > 0 && !props.edited}
+                    onVerify={handleConstructionYearVerify}
+                    user_verified={constructionYearUserVerified}
+                    user_verified_as={props.user_verified.date_lower ?? props.user_verified.date_upper}
+                    verified_count={constructionYearVerifiedCount ?? 0}
+                    />
             </div>
             {(displayedAgeRange.fallbackSourceName !== null) ?
                 <p>
