@@ -45,7 +45,7 @@ export const AgeCrowdsourcedTutorial: React.FC<AgeCrowdsourcedTutorialProps> = (
                         <ol>
                             <li><strong>Prüfen</strong>: Schauen Sie sich den angegebenen Bauzeitraum in der linken Seitenleiste an.</li>
                             <li><strong>Bestätigen</strong>: Ist die Angabe richtig, bestätigen Sie diese über die Schaltfläche „Verifizieren“.</li>
-                            <li><strong>Verbessern</strong>: Grenzen Sie den Zeitraum weiter ein oder korrigieren Sie ihn und speichern Sie Ihre Angabe.</li>
+                            <li><strong>Verbessern</strong>: Können Sie die Angabe korrigieren oder den Bauzeitraum weiter eingrenzen? Nutzen Sie dazu die Eingabefelder und klicken Sie auf „Änderungen speichern“.</li>
                         </ol>
                         <p>
                             Auch wenn Sie das genaue Baujahr nicht kennen, hilft uns ein genauerer Zeitraum.
