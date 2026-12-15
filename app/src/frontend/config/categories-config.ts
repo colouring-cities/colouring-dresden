@@ -73,7 +73,7 @@ export const categoriesConfig: {[key in Category]: CategoryDefinition} = {
         slug: 'land-use',
         name: 'Nutzung & Eigentum',
         aboutUrl: 'https://colouring.dresden.ioer.info/kacheln#c748',
-        intro: 'Wie werden Gebäude genutzt? Wie änderte sich dies über die Zeit?',
+        intro: 'Informationen zur Gebäudenutzung und zu Eigentumsverhältnissen helfen, die Entwicklung unserer Stadt zu verstehen und Wohnraum, Infrastruktur und öffentliche Einrichtungen bedarfsgerecht zu planen.',
     },
     [Category.Location]: {
         slug: 'location',
