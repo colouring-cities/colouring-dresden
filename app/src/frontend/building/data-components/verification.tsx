@@ -63,7 +63,7 @@ class Verification extends Component<VerificationProps, any> {
                             title="Confirm that the current value is correct"
                             disabled={!props.allow_verify}
                             onClick={this.handleClick(true)}>
-                            Bestätigen
+                            Verifizieren
                         </button>
                     </Fragment>
             }
