@@ -44,7 +44,7 @@ export const AgeCrowdsourcedTutorial: React.FC<AgeCrowdsourcedTutorialProps> = (
                         <p><strong>Helfen Sie uns, das Baujahr zu verbessern!</strong></p>
                         <ol>
                             <li><strong>Prüfen</strong>: Schauen Sie sich den angegebenen Bauzeitraum in der linken Seitenleiste an.</li>
-                            <li><strong>Bestätigen</strong>: Ist die Angabe richtig, bestätigen Sie diese über die Schaltfläche „Bestätigen“.</li>
+                            <li><strong>Bestätigen</strong>: Ist die Angabe richtig, bestätigen Sie diese über die Schaltfläche „Verifizieren“.</li>
                             <li><strong>Verbessern</strong>: Grenzen Sie den Zeitraum weiter ein oder korrigieren Sie ihn und speichern Sie Ihre Angabe.</li>
                         </ol>
                         <p>
