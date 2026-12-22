@@ -3,13 +3,15 @@ import React, { Fragment } from 'react';
 import { BaseDataEntryProps } from './data-entry';
 import { DataTitleCopyable } from './data-title';
 
+import './select-data-entry.css';
+
 interface SelectOption {
     value: string;
     label: string;
 }
 
 interface SelectDataEntryProps extends BaseDataEntryProps {
-    value: string;
+    value?: string;
     placeholder?: string;
     options: (string | SelectOption)[];
 }

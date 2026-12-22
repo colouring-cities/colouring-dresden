@@ -42,12 +42,21 @@ const getBuildingById = asyncController(async (req: express.Request, res: expres
 
     const returnUserAttributes = parseBooleanExact(String(req.query.user_attributes));
 
-    let userDataOptions = null;
+    let userDataOptions: buildingService.BuildingMetadataOptions['userDataOptions'] = undefined;
     if(returnUserAttributes) {
-        if(!req.session.user_id) {
+        let userId: string | undefined;
+        try {
+            userId = req.session.user_id ?? (
+                req.query.api_key && await userService.authAPIUser(String(req.query.api_key))
+            );
+        } catch(error) {
+            console.error(error);
+        }
+
+        if(!userId) {
             return res.send({ error: 'Must be logged in' });
         }
-        userDataOptions = { userId: req.session.user_id, userAttributes: true};
+        userDataOptions = { userId: userId, userAttributes: true};
     }
 
     try {
@@ -61,7 +70,7 @@ const getBuildingById = asyncController(async (req: express.Request, res: expres
 
 // POST building attribute updates
 const updateBuildingById = asyncController(async (req: express.Request, res: express.Response) => {
-    let userId: string;
+    let userId: string | undefined;
     
     try {
         userId = req.session.user_id ?? (
@@ -110,6 +119,26 @@ const getBuildingUPRNsById = asyncController(async (req: express.Request, res: e
             return res.send({ error: 'Database error' });
         }
         res.send({uprns: result});
+    } catch(error) {
+        console.error(error);
+        res.send({ error: 'Database error' });
+    }
+});
+
+// GET bounding box of building geometry
+const getBuildingBoundsById = asyncController(async (req: express.Request, res: express.Response) => {
+    const buildingId = processParam(req.params, 'building_id', parsePositiveIntParam, true);
+
+    try {
+        const result = await buildingService.queryBuildingBoundsById(buildingId);
+
+        if (typeof (result) === 'undefined') {
+            return res.send({ error: 'Database error' });
+        }
+        if (result === null) {
+            return res.status(404).send({ error: 'Building not found' });
+        }
+        res.send({bounds: result});
     } catch(error) {
         console.error(error);
         res.send({ error: 'Database error' });
@@ -219,6 +248,7 @@ export default {
     getBuildingById,
     updateBuildingById,
     getBuildingUPRNsById,
+    getBuildingBoundsById,
     getBuildingPlanningDataById,
     getUserVerifiedAttributes,
     verifyBuildingAttributes,

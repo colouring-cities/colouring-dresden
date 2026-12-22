@@ -16,7 +16,7 @@
 // Using node-fs package to patch fs
 // for node >10 we could drop this in favour of fs.mkdir (which has recursive option)
 // and then use stdlib `import fs from 'fs';`
-import { Image } from 'mapnik';
+import { Image } from '@mapnik/mapnik';
 import fs from 'node-fs';
 import { promisify } from 'util';
 
@@ -104,7 +104,7 @@ class TileCache {
         try {
             await unlink(location.fname);
         } catch(err) {}
-        console.log(`Expire cache ${formatParams(tileParams)}`);
+        //console.log(`Expire cache ${formatParams(tileParams)}`);
     }
 
     async removeAllAtBbox(bbox: BoundingBox): Promise<void[]> {
@@ -143,7 +143,7 @@ class TileCache {
     }
 
     private shouldBulkClearTileset(tileset: string): boolean {
-        return this.shouldCacheFn == undefined || this.shouldBulkClearTilesetFn(tileset);
+        return this.shouldBulkClearTilesetFn == undefined || this.shouldBulkClearTilesetFn(tileset);
     }
 }
 

@@ -9,24 +9,13 @@ import { ArgumentError } from '../../errors/general';
 import { updateLandUse } from './landUse';
 
 /**
- * Process land use classifications - derive land use order from land use groups
+ * Process current land use classifications - derive land use order from land use groups
  */
 async function processCurrentLandUseClassifications(
-    buildingId: number,
-    buildingUpdate: Partial<BuildingAttributes>,
-    t?: ITask<any>
-): Promise<any> {
-    const currentBuildingData = await getBuildingData(buildingId);
-
+    buildingUpdate: Partial<BuildingAttributes>
+): Promise<Partial<BuildingAttributes>> {
     try {
-        const currentLandUseUpdate = await updateLandUse(
-            {
-                landUseGroup: currentBuildingData.current_landuse_group,
-                landUseOrder: currentBuildingData.current_landuse_order
-            }, {
-                landUseGroup: buildingUpdate.current_landuse_group
-            }
-        );
+        const currentLandUseUpdate = await updateLandUse(buildingUpdate.current_landuse_group);
 
         return Object.assign({}, buildingUpdate, {
             current_landuse_group: currentLandUseUpdate.landUseGroup,
@@ -40,6 +29,26 @@ async function processCurrentLandUseClassifications(
     }
 }
 
+/**
+ * Process original land use classifications - derive land use order from land use groups
+ */
+async function processOriginalLandUseClassifications(
+    buildingUpdate: Partial<BuildingAttributes>
+): Promise<Partial<BuildingAttributes>> {
+    try {
+        const currentLandUseUpdate = await updateLandUse(buildingUpdate.typology_original_use);
+
+        return Object.assign({}, buildingUpdate, {
+            typology_original_use: currentLandUseUpdate.landUseGroup,
+            typology_original_use_order: currentLandUseUpdate.landUseOrder,
+        });
+    } catch (error) {
+        if(error instanceof ArgumentError && error.argumentName === 'landUseUpdate') {
+            error.argumentName = 'buildingUpdate';
+        }
+        throw error;
+    }
+}
 
 /**
  * Process Dynamics data - check field relationships and sort demolished buildings by construction date
@@ -79,7 +88,10 @@ async function processDynamicsDemolishedBuildings(
  */
 export async function processBuildingUpdate(buildingId: number, {attributes, userAttributes}: BuildingUpdate, t?: ITask<any>): Promise<BuildingUpdate> {
     if(hasAnyOwnProperty(attributes, ['current_landuse_group'])) {
-        attributes = await processCurrentLandUseClassifications(buildingId, attributes, t);
+        attributes = await processCurrentLandUseClassifications(attributes);
+    }
+    if(hasAnyOwnProperty(attributes, ['typology_original_use'])) {
+        attributes = await processOriginalLandUseClassifications(attributes);
     }
     if(hasAnyOwnProperty(attributes, ['demolished_buildings', 'dynamics_has_demolished_buildings'])) {
         attributes = await processDynamicsDemolishedBuildings(buildingId, attributes, t);

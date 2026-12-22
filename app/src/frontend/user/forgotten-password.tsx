@@ -3,14 +3,13 @@ import React, { ChangeEvent, FormEvent } from 'react';
 import ErrorBox from '../components/error-box';
 import InfoBox from '../components/info-box';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 interface ForgottenPasswordState {
     success: boolean;
-    error: string;
+    error: string | undefined;
     email: string;
-    emailUsed: string;
+    emailUsed: string | undefined;
 }
 
 export default class ForgottenPassword extends React.Component<{}, ForgottenPasswordState> {
@@ -18,8 +17,8 @@ export default class ForgottenPassword extends React.Component<{}, ForgottenPass
         super(props);
         this.state = {
             error: undefined,
-            success: undefined,
-            email: undefined,
+            success: false,
+            email: '',
             emailUsed: undefined
         };
     }
@@ -31,7 +30,7 @@ export default class ForgottenPassword extends React.Component<{}, ForgottenPass
 
     async handleSubmit(event: FormEvent) {
         event.preventDefault();
-        this.setState({ error: undefined, success: undefined });
+        this.setState({ error: undefined, success: false });
 
         const emailSent = this.state.email;
         try {
@@ -62,7 +61,7 @@ export default class ForgottenPassword extends React.Component<{}, ForgottenPass
                 <section className="main-col">
                     <h1 className="h2">Passwort zurücksetzen</h1>
                     <p>Bitte geben Sie die für den Account genutzte E-Mail Adresse an. Ein Link zum Zurücksetzen des Passworts wird an diese E-Mail Adresse verschickt.</p>
-                    <ErrorBox msg={this.state.error} />
+                    {this.state.error && <ErrorBox msg={this.state.error} />}
                     <InfoBox msg="">
                         {this.state.success ?
                             `Wenn diese E-Mail Adresse schon bei Colouring ${config.cityName} registriert ist, wird ein Passwort zum Zurücksetzen an folgende E-Mail Adresse verschickt:  ${this.state.emailUsed}. Bitte prüfen Sie Ihren Posteingang.` :

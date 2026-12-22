@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../auth-context';
 import ErrorBox from '../components/error-box';
@@ -7,10 +7,11 @@ import { SpinnerIcon } from '../components/icons';
 import InfoBox from '../components/info-box';
 import SupporterLogos from '../components/supporter-logos';
 
-import { CCConfig } from '../../cc-config';
-let config: CCConfig = require('../../cc-config.json')
+import { ccConfig as config } from '../../cc-config-values';
 
 export const SignUp: React.FC = () => {
+    // forwarded so that redirect after login/signup (see AuthRoute) still works after switching between these pages
+    const location = useLocation();
     const { isLoading, signup } = useAuth();
     const [error, setError] = useState(undefined);
 
@@ -43,7 +44,7 @@ export const SignUp: React.FC = () => {
                 <p>
                     Einen neuen Account anlegen. Let´s colour {config.cityName}!
                 </p>
-                <ErrorBox msg={error} />
+                {error && <ErrorBox msg={error} />}
                 <InfoBox>
                     <b>Hinweise zum Benutzername:</b>
                     <ul>
@@ -123,13 +124,13 @@ export const SignUp: React.FC = () => {
                         {isLoading && <span><SpinnerIcon/>Sende Daten für die Registrierung...</span>}
                     </div>
                     <InfoBox msg="">
-                        Lesen Sie bitte auch unsere <a href="https://www.pages.colouring.london/data-ethics">Grundsätze zur Datenethik</a> bevor Sie unsere Daten nutzen oder verbreiten.
+                        Lesen Sie bitte auch unsere <a href="https://github.com/colouring-cities/manual/wiki/ETHICAL-FRAMEWORK#ccrp-data-ethics-policies">Grundsätze zur Datenethik</a> bevor Sie unsere Daten nutzen oder verbreiten.
                     </InfoBox>
 
                     Haben Sie bereits einen Account?
 
                     <div className="buttons-container with-space">
-                        <Link to="login.html" className="btn btn-outline-dark">Log in</Link>
+                        <Link to={{ pathname: "/login.html", state: location.state }} className="btn btn-outline-dark">Log in</Link>
                     </div>
 
                 </form>

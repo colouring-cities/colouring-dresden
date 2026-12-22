@@ -7,8 +7,7 @@ import { Logo } from './components/logo';
 import { WithSeparator } from './components/with-separator';
 import { useAuth } from './auth-context';
 
-import { CCConfig } from '../cc-config';
-let config: CCConfig = require('../cc-config.json')
+import { ccConfig as config } from '../cc-config-values';
 
 interface MenuLink {
     to: string;
@@ -19,7 +18,7 @@ interface MenuLink {
 }
 
 
-function getCurrentMenuLinks(username: string): MenuLink[][] {
+function getCurrentMenuLinks(username: string | undefined): MenuLink[][] {
     return [
         [
             ...(
@@ -85,12 +84,27 @@ function getCurrentMenuLinks(username: string): MenuLink[][] {
                 external: true
             },
             {
-                to: "https://pages.colouring.london/buildingcategories",
+                to: config.manualURL,
+                text: "About the Colouring " + config.cityName + " Project",
+                external: true
+            },
+            {
+                to: "https://github.com/colouring-cities/manual/wiki/M3.1-News",
+                text: "Colouring Cities development news",
+                external: true
+            },
+            {
+                to: "https://github.com/colouring-cities/manual/wiki/How‐to‐use-Platform-Guides",
+                text: "How to Use",
+                external: true
+            },
+            {
+                to: "https://github.com/colouring-cities/manual/wiki/E1.--DATA",
                 text: "Data Categories",
                 external: true
             },
             {
-                to: "https://pages.colouring.london/whoisinvolved",
+                to: "https://github.com/colouring-cities/manual/wiki/M3.2-Colouring-Britain:-Who's-Involved%3F",
                 text: "Who's Involved?",
                 external: true
             }, */
@@ -116,13 +130,8 @@ function getCurrentMenuLinks(username: string): MenuLink[][] {
                 text: "Top Contributors"
             },
             {
-                to: "https://discuss.colouring.london",
-                text: "Discussion Forum",
-                external: true
-            },
-            {
-                to: "https://discuss.colouring.london/c/blog/9",
-                text: "Blog",
+                to: config.githubURL+"/discussions",
+                text: "Discussion Forum (GitHub)",
                 external: true
             },
         ], */
@@ -192,19 +201,19 @@ const Menu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => {
     );
 };
 
-const InternalNavLink: React.FC<{to: string; onClick: () => void}> = ({ to, onClick, children}) => (
+const InternalNavLink: React.FC<{to: string; onClick: () => void; children?: React.ReactNode}> = ({ to, onClick, children}) => (
     <NavLink className="nav-link" to={to} onClick={onClick}>
         {children}
     </NavLink>
 );
 
-const ExternalNavLink: React.FC<{to: string}> = ({ to, children }) => (
-    <a className="nav-link" href={to}>
+const ExternalNavLink: React.FC<{to: string; children?: React.ReactNode}> = ({ to, children }) => (
+    <a className="nav-link" href={to} target="_blank">
         {children}
     </a>
 );
 
-const LinkStub: React.FC<{note: string}> = ({note, children}) => (
+const LinkStub: React.FC<{note: string; children?: React.ReactNode}> = ({note, children}) => (
     <a className="nav-link disabled">
         {children}
         <span className="link-note">{note}</span>
